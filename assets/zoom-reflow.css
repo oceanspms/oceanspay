@@ -1,0 +1,57 @@
+/* Browser zoom changes the CSS viewport. Keep content in normal flow at the
+   stacked breakpoint instead of clipping it inside a fixed-height canvas.
+   No transform/zoom is applied to the page and browser zoom is not intercepted. */
+/* Zooming out exposes an ultra-wide CSS viewport. Keep the approved hero
+   composition together, rather than stretching its image and percentage-based
+   overlays across that viewport. The surrounding canvas remains full bleed.
+   Retain a viewport-height stage so zoom-out reveals breathing room, not a
+   compressed stack of every section. Normal desktop and mobile are unchanged. */
+@media(min-width:1921px){
+ html[data-theme="editorial"] .rev-home .unified-hero-home{
+  width:1600px!important;max-width:1600px!important;
+  height:max(818px,calc(100svh - var(--header-height,80px)))!important;
+  min-height:818px!important;margin:0 auto 34px!important;
+  overflow:visible!important;display:block!important;
+  box-shadow:0 0 0 100vmax var(--white);
+  clip-path:inset(0 -100vmax);
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .unified-hero-copy{
+  width:52%!important;height:818px!important;min-height:818px!important;
+  top:50%!important;transform:translateY(-50%);
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art{
+  width:57%!important;height:818px!important;min-height:0!important;
+  top:50%!important;bottom:auto!important;left:auto!important;right:0!important;
+  transform:translateY(-50%);
+ }
+}
+@media(min-width:701px) and (max-width:1280px){
+ html[data-theme="editorial"] .rev-home .unified-hero-home{
+  display:flex!important;flex-direction:column!important;
+  height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .unified-hero-copy{
+  flex:0 0 auto!important;width:100%!important;height:auto!important;
+  min-height:0!important;padding-bottom:40px!important;
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art{
+  flex:0 0 auto!important;position:relative!important;inset:auto!important;
+  width:100%!important;height:560px!important;min-height:560px!important;
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art::after{
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.8) 5%,rgba(255,255,255,.15) 14%,transparent 23%)!important;
+ }
+ html[data-theme="editorial"] .rev-home .unified-hero-home .home-visual-system{
+  bottom:0!important;
+ }
+}
+/* At very narrow effective viewports, action labels must wrap rather than
+   overflow. Preserve the approved single artwork and its native aspect ratio. */
+@media(max-width:480px){
+ html[data-theme="editorial"] .rev-home .unified-hero-home .home-compliance-seal{
+  left:min(72%,calc(100% - 110px))!important;
+ }
+ .hero-actions a,.aud-hero-actions a,.ai2-actions a,.mig-actions a,.cs-actions a,.connections-actions a,.dm-actions a,.bd-actions a{
+  white-space:normal!important;min-width:0!important;overflow-wrap:break-word;
+ }
+}

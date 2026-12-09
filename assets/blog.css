@@ -1,0 +1,49 @@
+/* Approved OceansPay blog. Scoped to new blog and article content only. */
+.blog-shell{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+html[data-theme="editorial"] .oceans-blog{background:#fff!important;color:#123e34!important}
+.oceans-blog .blog-intro{padding:56px 0 48px;text-align:center;background:#fff}
+.blog-eyebrow{display:flex;align-items:center;justify-content:center;gap:20px;margin:0 0 22px!important;color:#9b722e!important;letter-spacing:.15em;text-transform:uppercase;font-size:14px!important;line-height:1.6!important;font-weight:700}
+.blog-eyebrow:before,.blog-eyebrow:after{content:"";height:1px;width:45px;background:#b58a45;flex-shrink:0}
+html[data-theme="editorial"] .oceans-blog h1{margin:0!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(42px,4.2vw,68px)!important;line-height:1.08!important;font-weight:400!important;letter-spacing:-.035em!important;color:#123e34!important}
+.oceans-blog h1 span{color:#b58a45!important}
+html[data-theme="editorial"] .oceans-blog .blog-intro-text{max-width:800px;margin:24px auto 0!important;color:#43584e!important;font-size:18px!important;line-height:1.7!important}
+.oceans-blog .blog-library{padding:48px 0 56px;background:#edf2ee!important}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
+.blog-card{min-width:0;background:#fff!important;border:1px solid #dce5dd;border-radius:0;box-shadow:none;overflow:hidden;margin:0!important}
+.blog-card-link{display:flex;flex-direction:column;height:100%;text-decoration:none!important;color:#123e34!important}
+.blog-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.blog-card-copy{padding:22px 24px 24px;display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0}
+html[data-theme="editorial"] .blog-card .blog-category{margin:0 0 10px!important;font-size:13px!important;line-height:1.5!important;letter-spacing:.08em!important;text-transform:uppercase;color:#906723!important;font-weight:700!important}
+html[data-theme="editorial"] .blog-card h2{margin:0 0 24px!important;font-family:Georgia,'Times New Roman',serif!important;font-size:25px!important;line-height:1.25!important;letter-spacing:-.015em!important;font-weight:400!important;color:#123e34!important;overflow-wrap:break-word}
+.blog-read{display:block;margin-top:auto;padding:0 0 9px;width:100%;border-bottom:1px solid #b58a45;color:#123e34;font-size:16px;line-height:1.6;font-weight:650}
+.blog-card-link:hover .blog-read{text-decoration:underline;text-underline-offset:4px}
+.blog-card-link:hover{background:#fffdf8!important}
+.blog-card-link:focus-visible{outline:3px solid #946c2b;outline-offset:-4px}
+.blog-cta{padding:48px 0;text-align:center;background:#f8f6f1!important}
+html[data-theme="editorial"] .oceans-blog .blog-cta h2{font:400 clamp(32px,3vw,44px)/1.2 Georgia,serif!important;color:#123e34!important;margin:0 0 14px!important}
+html[data-theme="editorial"] .oceans-blog .blog-cta p{font-size:18px!important;line-height:1.65!important;color:#43584e!important;margin:0 0 26px!important}
+.blog-cta .button{min-height:50px;padding:14px 24px}
+.blog-breadcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:26px 0 8px;font-size:14px;line-height:1.6;color:#526059}
+.blog-breadcrumb a{color:#164d40;text-underline-offset:4px}
+.blog-article-page .seo-body{max-width:1000px}
+.blog-article-page .seo-article{padding-top:0}
+.blog-article-page header.seo-reading{text-align:center;padding-top:30px}
+.blog-article-page .seo-reading{max-width:780px;margin-inline:auto}
+html[data-theme="editorial"] .blog-article-page .seo-reading h1{font-size:clamp(34px,3.6vw,52px)!important;line-height:1.16!important;margin:20px 0!important}
+html[data-theme="editorial"] .blog-article-page .seo-reading p,html[data-theme="editorial"] .blog-article-page .seo-reading li{font-size:18px!important;line-height:1.85!important;color:#42574c!important}
+html[data-theme="editorial"] .blog-article-page .seo-reading .blog-article-meta{font-size:14px!important;line-height:1.6!important;margin:18px 0 8px!important;color:#526059!important}
+.blog-article-meta span{margin:0 10px}
+html[data-theme="editorial"] .blog-article-page .seo-reading .blog-review-date{font-size:14px!important;line-height:1.6!important;color:#526059!important;margin-bottom:24px!important}
+.blog-article-image{margin:28px 0 0}
+.blog-article-image img{width:100%;height:auto;max-height:450px;object-fit:cover;display:block}
+.blog-contents{max-width:780px;margin:32px auto 0;padding:26px 30px;background:#edf2ee;border:1px solid #dce5dd}
+html[data-theme="editorial"] .blog-contents h2{font:400 28px/1.3 Georgia,serif!important;color:#123e34!important;margin:0 0 16px!important}
+.blog-contents ol{padding-left:22px;margin:0;display:grid;gap:10px}
+.blog-contents a{font-size:16px;line-height:1.65;color:#164d40;text-underline-offset:4px}
+.blog-related{padding:40px 0 0}
+.blog-related>h2{font:400 34px/1.25 Georgia,serif;color:#123e34;margin:0 0 24px}
+.blog-related .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blog-article-page .seo-reading a:focus-visible,.blog-contents a:focus-visible{outline:2px solid #946c2b;outline-offset:4px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:1000px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-shell{width:calc(100% - 48px)}}
+@media(max-width:640px){.blog-shell{width:calc(100% - 36px)}.oceans-blog .blog-intro{padding:38px 0 34px}.blog-eyebrow{gap:12px;font-size:13px!important;margin-bottom:18px!important}.blog-eyebrow:before,.blog-eyebrow:after{width:28px}html[data-theme="editorial"] .oceans-blog h1{font-size:clamp(38px,9.3vw,52px)!important}html[data-theme="editorial"] .oceans-blog .blog-intro-text{font-size:17px!important;margin-top:20px!important}.oceans-blog .blog-library{padding:28px 0 34px}.blog-grid,.blog-related .blog-grid{grid-template-columns:minmax(0,1fr);gap:24px}.blog-card-copy{padding:22px}html[data-theme="editorial"] .blog-card h2{font-size:25px!important}.blog-cta{padding:36px 0}.blog-cta .button{white-space:normal!important;max-width:100%}.blog-breadcrumb{padding-top:20px;font-size:14px}.blog-article-page header.seo-reading{padding-top:24px}.blog-contents{padding:24px 20px}.blog-article-page .seo-body{width:calc(100% - 36px);padding-bottom:36px}html[data-theme="editorial"] .blog-article-page .seo-reading h1{font-size:34px!important}html[data-theme="editorial"] .blog-article-page .seo-reading h2{font-size:29px!important}.blog-related{padding-top:30px}.blog-article-image img{max-height:none}}

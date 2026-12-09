@@ -31,25 +31,3 @@
     }
   });
 })();
-
-(() => {
-  const form = document.querySelector('.bd-form[action="/api/send-form"]');
-  if (!form) return;
-
-  const status = form.querySelector('[data-form-status]');
-  const result = new URLSearchParams(window.location.search).get('lead');
-  if (!status || !result) return;
-
-  status.hidden = false;
-  if (result === 'sent') {
-    status.classList.add('is-success');
-    status.textContent = 'Thank you. Your request has been sent successfully. We’ll be in touch shortly.';
-  } else {
-    status.classList.add('is-error');
-    status.innerHTML = 'Sorry, your request could not be sent. Please try again or email <a href="mailto:info@ocean-across.com">info@ocean-across.com</a>.';
-  }
-
-  status.focus({ preventScroll: true });
-  const cleanUrl = `${window.location.pathname}${window.location.hash || '#demo-form'}`;
-  window.history.replaceState({}, document.title, cleanUrl);
-})();

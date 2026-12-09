@@ -1,0 +1,37 @@
+/* Additive SEO content styles. Existing hero artwork and component scales are retained. */
+.seo-home-subtitle {font-size:clamp(17px,1.25vw,21px)!important;line-height:1.5!important;font-weight:600;color:#123e34!important;margin:20px 0!important;max-width:680px}
+.seo-page {background:#fff;color:#19241f}
+.seo-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:80px;padding-bottom:72px}
+.seo-hero h1 {font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(40px,4.3vw,68px);line-height:1.08;margin:26px 0}
+.seo-hero h1 em {color:#b58a45;font-weight:400}
+.seo-hero p {font-size:18px;line-height:1.8;color:#627069;max-width:650px}
+.seo-hero figure {margin:0}
+.seo-hero img {width:100%;height:auto;object-fit:contain;display:block}
+.seo-body {max-width:1000px;padding-bottom:80px}
+.seo-reading {padding:35px 0;border-bottom:1px solid #e4e8e4}
+.seo-reading:last-child {border-bottom:0}
+.seo-reading h2 {font-family:Georgia,'Times New Roman',serif;font-size:clamp(27px,2.6vw,38px);line-height:1.25;font-weight:400;margin:0 0 22px;color:#123e34}
+.seo-reading p,.seo-reading li {font-size:17px;line-height:1.85;color:#526059;margin:0 0 18px}
+.seo-reading a:not(.button),.seo-pricing a {color:#164d40;text-decoration:underline;text-underline-offset:4px}
+.seo-links {display:flex;gap:15px 28px;flex-wrap:wrap;margin:20px 0}
+.seo-links a {font-size:16px;font-weight:600;line-height:1.6;color:#164d40}
+.seo-pricing {font-size:17px;line-height:1.7;margin-top:30px}
+.seo-home-links {padding-top:65px;padding-bottom:65px}
+.seo-home-links > .seo-links{justify-content:center;align-items:center;text-align:center}
+.seo-home-links > .seo-pricing{text-align:center}
+.seo-home-links .rev-centered-head{text-align:center!important}
+.seo-home-links .rev-centered-head .rev-label{justify-content:center!important}
+.seo-article h1,.seo-body > header h1 {font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,54px);line-height:1.16;font-weight:400;color:#123e34;margin:25px 0}
+/* The legacy editorial theme applies global !important rules. Scope the new
+   pages explicitly so their white canvas and reading size are not overridden. */
+html[data-theme="editorial"] main.seo-page {background:#fff!important}
+html[data-theme="editorial"] .seo-page .seo-hero {background:#fff!important}
+html[data-theme="editorial"] .seo-page .seo-hero h1 {font-size:clamp(40px,4.3vw,68px)!important;line-height:1.08!important}
+html[data-theme="editorial"] .seo-page .seo-hero p {font-size:18px!important;line-height:1.8!important;color:#526059!important}
+html[data-theme="editorial"] .seo-page .seo-reading p,
+html[data-theme="editorial"] .seo-page .seo-reading li {font-size:17px!important;line-height:1.85!important;color:#526059!important}
+html[data-theme="editorial"] .seo-page .seo-reading h2 {font-size:clamp(27px,2.6vw,38px)!important;line-height:1.25!important;color:#123e34!important}
+html[data-theme="editorial"] .seo-page .seo-reading h1 {font-size:clamp(34px,4vw,54px)!important;line-height:1.16!important}
+@media(max-width:680px){html[data-theme="editorial"] .seo-page .seo-hero h1{font-size:39px!important}html[data-theme="editorial"] .seo-page .seo-hero p{font-size:17px!important}}
+@media(max-width:900px){.seo-hero{gap:30px;padding-top:45px;padding-bottom:38px}.seo-hero h1{font-size:45px}.seo-hero p{font-size:17px}}
+@media(max-width:680px){.seo-hero{grid-template-columns:minmax(0,1fr);gap:32px}.seo-hero h1{font-size:39px}.seo-hero figure{max-width:580px;margin:0 auto}.seo-body{padding-bottom:45px}.seo-reading{padding:28px 0}.seo-links{flex-direction:column;gap:16px}.seo-hero .hero-actions{gap:18px;flex-wrap:wrap}.seo-home-subtitle{font-size:17px!important}}
