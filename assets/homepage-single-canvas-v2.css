@@ -144,9 +144,7 @@
   bottom: 7.5%;
 }
 
-/* Desktop: retain one continuous canvas while confining the photograph to
-   its approved right-hand area. This matches the source image ratio, keeping
-   the complete head in frame instead of vertically cropping the portrait. */
+/* Put the data cards over the glass and the badges below the team's faces. */
 @media (min-width: 1281px) {
   .rev-home .unified-hero-home .hero-art {
     width: 57%;
@@ -157,7 +155,7 @@
 
   .rev-home .unified-hero-home .hero-art > img {
     object-fit: cover;
-    object-position: center center;
+    object-position: 73% center;
   }
 
   .rev-home .unified-hero-home .hero-art::after {
@@ -165,24 +163,41 @@
       90deg,
       var(--white) 0%,
       rgba(255, 255, 255, 0.94) 10%,
-      rgba(255, 255, 255, 0.38) 24%,
-      transparent 38%
+      rgba(255, 255, 255, 0.38) 27%,
+      transparent 43%
     );
+  }
+
+  .rev-home .unified-hero-home .home-data-card,
+  .rev-home .unified-hero-home .home-feature-stack {
+    width: clamp(172px, 10.3vw, 190px);
+  }
+
+  .rev-home .unified-hero-home .home-data-card span {
+    min-height: clamp(28px, 2vw, 34px);
+  }
+
+  .rev-home .unified-hero-home .home-feature-stack span {
+    padding-inline: 36px 10px;
+  }
+
+  .rev-home .unified-hero-home .home-feature-stack span::before {
+    left: 11px;
   }
 
   .rev-home .unified-hero-home .home-card-workflow {
     top: 8%;
-    left: 22%;
+    left: 19.5%;
   }
 
   .rev-home .unified-hero-home .home-card-employee {
     top: 38%;
-    left: 14%;
+    left: 11%;
   }
 
   .rev-home .unified-hero-home .home-card-payments {
     bottom: 7%;
-    left: 21%;
+    left: 18%;
   }
 
   .rev-home .unified-hero-home .home-pound-node {
@@ -191,13 +206,13 @@
   }
 
   .rev-home .unified-hero-home .home-compliance-seal {
-    bottom: 31%;
+    bottom: 28%;
     left: 54%;
   }
 
   .rev-home .unified-hero-home .home-feature-stack {
-    right: 3%;
-    bottom: 18%;
+    right: 2.5%;
+    bottom: 14%;
   }
 }
 
@@ -312,7 +327,9 @@
 
   .rev-home .unified-hero-home .hero-art > img {
     object-fit: cover;
-    object-position: 70% center;
+    height: 67%;
+    object-position: 98% center;
+    mask-image: linear-gradient(#000 70%, transparent);
   }
 
   .rev-home .unified-hero-home .hero-art::after {
@@ -346,7 +363,7 @@
   }
 
   .rev-home .unified-hero-home .home-data-card span {
-    min-height: 29px;
+    min-height: 25px;
     font-size: 9.5px;
   }
 
@@ -357,41 +374,41 @@
   }
 
   .rev-home .unified-hero-home .home-card-workflow {
-    top: 7%;
-    right: auto;
+    top: 49%;
+    right: calc(50% + 8px);
     bottom: auto;
-    left: 5%;
+    left: auto;
   }
 
   .rev-home .unified-hero-home .home-card-employee {
-    top: 35%;
+    top: 49%;
     right: auto;
     bottom: auto;
-    left: 27%;
+    left: calc(50% + 8px);
   }
 
   .rev-home .unified-hero-home .home-card-payments {
-    top: 63%;
-    right: auto;
+    top: 74%;
+    right: calc(50% + 8px);
     bottom: auto;
-    left: 8%;
+    left: auto;
   }
 
   .rev-home .unified-hero-home .home-pound-node {
     display: grid;
     width: 52px;
     height: 52px;
-    top: 60%;
+    top: 37%;
     bottom: auto;
-    left: 55%;
+    left: 20%;
     font-size: 29px;
   }
 
   .rev-home .unified-hero-home .home-compliance-seal {
     display: grid;
-    width: 94px;
-    height: 94px;
-    top: 32%;
+    width: 82px;
+    height: 82px;
+    top: 33%;
     bottom: auto;
     left: 72%;
     padding: 10px;
@@ -411,13 +428,14 @@
     display: grid;
     width: min(42vw, 164px);
     right: auto;
-    bottom: 8px;
-    left: 54%;
-    gap: 6px;
+    top: 74%;
+    bottom: auto;
+    left: calc(50% + 8px);
+    gap: 5px;
   }
 
   .rev-home .unified-hero-home .home-feature-stack span {
-    min-height: 37px;
+    min-height: 32px;
     padding: 0 8px 0 34px;
     font-size: 8.5px;
   }
