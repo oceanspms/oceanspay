@@ -1,9 +1,57 @@
 .opa-root{--opa-forest:#0e493f;--opa-forest-dark:#08372f;--opa-gold:#b8873e;--opa-cream:#f8f5ee;--opa-line:#d8e0db;--opa-ink:#14231f;--opa-muted:#607069;font-family:Arial,Helvetica,sans-serif;color:var(--opa-ink)}
-.opa-launcher{position:fixed;right:22px;bottom:82px;z-index:10010;display:grid;place-items:center;box-sizing:border-box;width:54px;height:54px;padding:0;border:0;border-radius:10px;background:transparent;box-shadow:none;cursor:pointer;transition:transform .18s ease}
+.opa-root {
+  --opa-dock-margin:14px;
+  --opa-dock-right:max(var(--opa-dock-margin), env(safe-area-inset-right, 0px));
+  --opa-dock-left:max(var(--opa-dock-margin), env(safe-area-inset-left, 0px));
+  --opa-dock-bottom:max(var(--opa-dock-margin), env(safe-area-inset-bottom, 0px));
+  --opa-panel-beige:var(--palette-paper, #f8f6f1);
+  --opa-button-beige:#eee9db;
+  --opa-button-hover:#e6deca;
+}
+
+.opa-launcher {
+  position:fixed;
+  right:var(--opa-dock-right);
+  bottom:var(--opa-dock-bottom);
+  z-index:10010;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  box-sizing:border-box;
+  width:max-content;
+  min-height:60px;
+  padding:8px 17px 8px 13px;
+  border:1px solid var(--forest, #123f35);
+  border-radius:999px;
+  background:var(--opa-panel-beige);
+  color:#173d34;
+  text-align:left;
+  white-space:nowrap;
+  box-shadow:0 2px 5px #0d3c321a;
+  cursor:pointer;
+  transition:transform .18s ease;
+}
 .opa-launcher:hover{transform:translateY(-2px)}.opa-launcher:focus-visible,.opa-root button:focus-visible,.opa-root input:focus-visible,.opa-root a:focus-visible{outline:3px solid #e0b66a;outline-offset:2px}
 .opa-launcher-mark,.opa-avatar{display:grid;place-items:center;flex:0 0 auto;background:#fff;border-radius:50%;border:1px solid #d8e0db;overflow:hidden}
-.opa-launcher-mark{width:44px;height:44px;border:0;border-radius:0;background:transparent;overflow:visible}.opa-launcher-mark img{display:block;width:30px;height:auto;max-height:44px;object-fit:contain}.opa-avatar img{display:block;width:72%;height:72%;object-fit:contain}
-.opa-panel{position:fixed;right:22px;bottom:82px;z-index:10011;display:none;grid-template-rows:auto 1fr auto auto;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 112px));overflow:hidden;border:1px solid #bfcfc8;border-radius:18px;background:#fff;box-shadow:0 22px 65px #061e1950}
+.opa-launcher-mark{width:28px;height:37px;border:0;border-radius:0;background:transparent;overflow:visible}.opa-launcher-mark img{display:block;width:auto;height:36px;object-fit:contain}.opa-avatar img{display:block;width:72%;height:72%;object-fit:contain}
+
+.opa-panel {
+  position:fixed;
+  right:var(--opa-dock-right);
+  bottom:var(--opa-dock-bottom);
+  z-index:10011;
+  display:none;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  box-sizing:border-box;
+  width:min(390px, calc(100% - var(--opa-dock-left) - var(--opa-dock-right)));
+  height:min(480px, calc(100dvh - var(--opa-dock-bottom) - max(var(--opa-dock-margin), env(safe-area-inset-top, 0px))));
+  overflow:hidden;
+  border:1px solid #c4d2c9;
+  border-radius:16px;
+  background:var(--opa-panel-beige);
+  box-shadow:0 16px 42px #061e1938;
+}
 .opa-root.is-open .opa-panel{display:grid}.opa-root.is-open .opa-launcher{display:none}
 .opa-header{display:flex;align-items:center;gap:11px;padding:14px 14px 13px;background:var(--opa-forest);color:#fff;border-bottom:2px solid var(--opa-gold)}
 .opa-avatar{width:40px;height:40px}.opa-title{min-width:0;flex:1}.opa-title strong{display:block;font:700 16px/1.25 Georgia,serif}.opa-status{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:#e9f4ef}.opa-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#79d39a}
@@ -13,12 +61,80 @@
 .opa-actions{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 15px 36px}.opa-action{min-height:36px;padding:8px 11px;border:1px solid #aabfb6;border-radius:999px;background:#fff;color:var(--opa-forest);cursor:pointer;font:700 13px/1.25 Arial,sans-serif;text-align:left}.opa-action:hover{border-color:var(--opa-gold);background:#fbf6eb}.opa-action.is-primary{border-color:var(--opa-forest);background:var(--opa-forest);color:#fff}
 .opa-input-wrap{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--opa-line);background:#fff}.opa-input{min-width:0;flex:1;height:42px;padding:0 12px;border:1px solid #b9c8c1;border-radius:10px;background:#fff;color:var(--opa-ink);font:14px Arial,sans-serif}.opa-input::placeholder{color:#77857f}.opa-send{min-width:66px;border:0;border-radius:10px;background:var(--opa-forest);color:#fff;cursor:pointer;font:700 13px Arial,sans-serif}.opa-send:hover{background:var(--opa-forest-dark)}
 .opa-scope{padding:0 12px 10px;background:#fff;color:#6f7b76;text-align:center;font-size:11px;line-height:1.35}.opa-scope a{color:var(--opa-forest)}
-@media(max-width:600px){.opa-launcher{right:14px;bottom:86px;width:52px;height:52px}.opa-panel{right:7px;bottom:7px;width:calc(100vw - 14px);height:min(620px,calc(100dvh - 14px));border-radius:16px}.opa-header{padding:12px}.opa-messages{padding:15px 12px 10px}.opa-bubble{max-width:86%;font-size:14px}.opa-actions{margin-left:34px}.opa-input-wrap{padding:9px}.opa-scope{padding-bottom:8px}}
+@media(max-width:600px){.opa-root{--opa-dock-margin:8px}.opa-header{padding:12px}.opa-messages{padding:15px 12px 10px}.opa-bubble{max-width:86%;font-size:14px}.opa-actions{margin-left:34px}.opa-input-wrap{padding:9px}.opa-scope{padding-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.opa-launcher,.opa-messages{transition:none;scroll-behavior:auto}.opa-typing i{animation:none}}
-.opa-panel{grid-template-rows:auto minmax(0,1fr) auto auto;width:min(420px,calc(100vw - 28px));height:min(600px,calc(100dvh - 112px))}
+
 .opa-messages{padding:14px 14px 10px}
 .opa-message{margin-bottom:10px}
 .opa-bubble{font-size:.9375rem;line-height:1.45;padding:9px 12px}
-.opa-welcome-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.opa-welcome-actions .opa-action{min-height:42px;padding:6px 9px;font-size:.875rem}
-@media(max-width:600px){.opa-panel{width:calc(100vw - 14px);height:min(600px,calc(100dvh - 14px))}.opa-messages{padding:12px 10px 8px}.opa-welcome-actions{margin-left:0}.opa-input{font-size:1rem}}
+@media(max-width:600px){.opa-messages{padding:12px 10px 8px}.opa-input{font-size:1rem}}
+
+.opa-header {
+  background:#103e34;
+  border-bottom:1px solid #e9e4d7;
+}
+.opa-header .opa-avatar { background:#fff9e9; }
+.opa-header-button { border-color:transparent; background:transparent; }
+.opa-messages { background:var(--opa-panel-beige); }
+.opa-message-avatar { background:transparent; border:0; }
+.opa-bubble {
+  background:#fff;
+  border:1px solid #d9e2db;
+  box-shadow:none;
+}
+.opa-message.is-user .opa-bubble { background:#fff; box-shadow:none; }
+.opa-actions { gap:6px; }
+.opa-action, .opa-action.is-primary {
+  min-height:32px;
+  padding:6px 10px;
+  border:1px solid #d4dbd5;
+  background:#fff;
+  color:#103e34;
+  font:13px/1.2 Arial,sans-serif;
+}
+.opa-action:hover, .opa-action.is-primary:hover {
+  border-color:#607366;
+  background:var(--opa-panel-beige);
+}
+.opa-action[data-action="lead:start"] {
+  border-color:#a47d43;
+}
+.opa-input-wrap { align-items:center; background:var(--opa-panel-beige); }
+.opa-input {
+  box-sizing:border-box;
+  border:1px solid #75877e;
+  padding-inline:10px;
+  background:#fff;
+}
+.opa-input::placeholder { color:#52645c; }
+.opa-send {
+  width:40px;
+  min-width:40px;
+  height:40px;
+  border:1px solid #294a40;
+  border-radius:50%;
+  background:var(--opa-button-beige);
+  color:#103e34;
+  font-size:0;
+}
+.opa-send::before { content:"↑" / ""; font:700 20px/1 Arial,sans-serif; }
+.opa-send:hover { background:var(--opa-button-hover); }
+.opa-scope { color:#52645c; text-align:left; background:var(--opa-panel-beige); }
+
+@media (max-width:600px) {
+  .opa-action, .opa-action.is-primary { min-height:36px; }
+}
+
+.opa-launcher-desktop { display:grid; gap:3px; }
+.opa-launcher-name, .opa-launcher-mobile { font:700 17px/1.15 Georgia,serif; }
+.opa-launcher-name > span { color:#8b622b; }
+.opa-launcher-hint { color:#52645c; font:12px/1.35 Arial,sans-serif; }
+.opa-launcher-mobile { display:none; }
+
+@media (max-width:820px) {
+  .opa-launcher { min-height:44px; padding:5px 12px 5px 9px; gap:7px; }
+  .opa-launcher-mark { width:18px; height:26px; }
+  .opa-launcher-mark img { height:25px; }
+  .opa-launcher-desktop { display:none; }
+  .opa-launcher-mobile { display:block; font-size:16px; }
+}
