@@ -1,6 +1,7 @@
 /* Approved master navigation; all content/hero/footer styles remain unchanged. */
 .compact-header [hidden]{display:none!important}
-html[data-theme="editorial"] .compact-header .header-inner,.compact-header .header-inner{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;justify-content:space-between!important;align-items:center!important;gap:28px!important;max-width:none!important;width:calc(100% - 2 * clamp(60px,4.875vw,78px))!important;min-height:80px!important}
+html[data-theme="editorial"] .compact-header .header-inner,.compact-header .header-inner{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;justify-content:space-between!important;align-items:center!important;gap:28px!important;max-width:none!important;width:calc(100% - 80px)!important;min-height:80px!important}
+.compact-header .header-inner>.logo{justify-self:start!important;margin:0!important}
 .compact-header .compact-desktop{display:flex!important;align-items:stretch;justify-content:flex-end;gap:28px}
 .compact-header .compact-home,.compact-header .compact-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:25px 0!important;min-height:72px;border:0;background:transparent;color:#243f35!important;font:600 16px/1.5 var(--body,Arial,sans-serif)!important;text-decoration:none!important;white-space:nowrap;cursor:pointer;overflow-wrap:normal}
 .compact-header .compact-toggle::after,.compact-header .compact-home::after{position:absolute;content:"";height:2px;background:#b58a45;bottom:15px;left:0;right:0;transform:scaleX(0);transition:transform .16s}
@@ -56,7 +57,3 @@ html[data-theme="editorial"] .compact-header .compact-mobile-column a{display:bl
 @media(max-width:1180px){html[data-theme="editorial"] .compact-header .header-inner,.compact-header .header-inner{grid-template-columns:minmax(0,1fr) auto!important;gap:16px!important;width:calc(100% - 40px)!important;min-height:72px!important}.compact-header .compact-desktop,.compact-header .compact-header-actions{display:none!important}.compact-header .compact-mobile-trigger{display:grid!important;place-content:center;gap:5px;width:44px;height:44px;border:1px solid #dce2dc;border-radius:50%;background:transparent;cursor:pointer}.compact-mobile-trigger span{width:20px;height:2px;background:#123e34}.compact-mega{display:none!important}}
 @media(max-width:480px){.compact-mobile-head .logo img{max-width:calc(100vw - 115px)!important}.compact-header .compact-mobile-panel{width:100vw}.compact-mobile-head{padding:16px}.compact-mobile-links{padding-inline:16px}.compact-mobile-cta{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.compact-chevron,.compact-header .compact-toggle::after,.compact-header .compact-home::after{transition:none}}
-
-.compact-header .header-inner>.logo{justify-self:start!important;margin:0!important}
-@media(min-width:1181px) and (max-width:1280px){html[data-theme="editorial"] .compact-header .header-inner{width:calc(100% - 84px)!important}}
-@media(min-width:1281px) and (max-width:1300px){html[data-theme="editorial"] .compact-header .header-inner{width:calc(100% - 2 * clamp(60px,4.875vw,78px))!important}}

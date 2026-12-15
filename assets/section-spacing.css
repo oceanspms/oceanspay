@@ -1,0 +1,29 @@
+/* Reduce whitespace between sections without changing type or component internals. */
+main {
+  --section-inset: clamp(44px, 4.4vw, 68px);
+  --reading-inset: clamp(22px, 2.5vw, 28px);
+  --cta-inset: clamp(38px, 4vw, 60px);
+}
+
+main section:is(.rev-section, .ai2-section, .aud-section, .mig-section, .cs-section,
+  .dm-section, .bd-section, .connections-section, .connections-flow-section,
+  .connections-security-section):not(.seo-reading, .sitewide-cta) {
+  padding-block: var(--section-inset);
+}
+
+main section.sitewide-cta { padding-block: var(--cta-inset) !important; }
+main section.seo-reading { padding-block: var(--reading-inset); }
+main .seo-body, .blog-article-page main .seo-body, main.blog-article-page .seo-body {
+  padding-bottom: clamp(32px, 3.6vw, 48px);
+}
+main section.seo-hero { padding-bottom: clamp(30px, 4vw, 52px); }
+main section.section.legal-content { padding-block: var(--section-inset); }
+main .legal-content h2 { margin-top: 30px; }
+main .blog-related { padding-top: 28px; }
+main.oceans-blog .blog-intro, main .oceans-blog .blog-intro,
+main.oceans-blog .blog-library, main .oceans-blog .blog-library { padding-block: clamp(28px, 4vw, 42px); }
+main .blog-cta { padding-block: clamp(30px, 4vw, 40px); }
+
+@media (max-width: 700px) {
+  main { --section-inset: 40px; --cta-inset: 36px; }
+}

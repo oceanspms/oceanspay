@@ -1,0 +1,56 @@
+/* Remaining items from the supplied UI/UX audit; existing artwork is untouched. */
+:root { --audit-page-gutter:clamp(60px,4.875vw,78px); --box-explore-gap:28px; }
+/* Same outer edges as the approved homepage hero copy. */
+html[data-theme="editorial"] .compact-header .header-inner,
+.compact-header .header-inner {
+  width:calc(100% - 2 * var(--audit-page-gutter)) !important;
+  max-width:none !important;
+}
+.rev-home .rev-trust {
+  width:calc(100% - 2 * var(--audit-page-gutter));
+  max-width:none; border-top:1px solid var(--line);
+  box-sizing:border-box;
+}
+/* Closed borders for every instance of the shared step-card pattern. */
+.rev-steps { border-inline:1px solid var(--line); }
+.rev-dark .rev-steps { border-inline-color:#ffffff29; }
+.rev-migration-line + .rev-link,
+.rev-tag-grid + .rev-link {
+  display:inline-flex; align-items:center;
+  margin-top:var(--box-explore-gap);
+}
+.rev-tag-grid:has(+ .rev-link) { margin-bottom:0; }
+/* Equal visual inset: match the hero copy's left padding on the card side. */
+main.trust-page .trust-hero {
+  box-sizing:border-box;
+  padding-right:clamp(42px,5vw,76px);
+  grid-template-columns:minmax(0,39fr) minmax(0,61fr);
+}
+.trust-legend { min-width:0; }
+/* Planned documents are visibly non-interactive, without fading readability. */
+.trust-document-grid > .is-planned {
+  border-style:dashed; border-color:#ffffff45;
+  background:#ffffff05; color:#c6d1cc; cursor:default;
+}
+.trust-document-grid > .is-planned span {
+  color:#c6d1cc; width:fit-content;
+  border:1px solid #ffffff36; border-radius:999px;
+  padding:5px 9px; font-size:12px; line-height:1.5;
+}
+.trust-document-grid > a { background:#ffffff09; }
+@media(max-width:1280px) and (min-width:701px) {
+  :root { --audit-page-gutter:42px; }
+}
+@media(max-width:1180px) {
+  html[data-theme="editorial"] .compact-header .header-inner,
+  .compact-header .header-inner { width:calc(100% - 40px) !important; }
+}
+@media(max-width:1080px) {
+  main.trust-page .trust-hero { grid-template-columns:minmax(0,1fr); padding-right:0; }
+  main.trust-page .trust-legend { margin:0 44px 40px; }
+}
+@media(max-width:760px) {
+  :root { --audit-page-gutter:24px; }
+  .rev-steps article { padding-inline:22px; }
+  main.trust-page .trust-legend { margin:0 24px 30px; }
+}

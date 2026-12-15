@@ -6,7 +6,7 @@
   max-width: none;
   min-height: 640px;
   height: clamp(640px, 46vw, 790px);
-  margin: 0 0 34px !important;
+  margin: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: #fff !important;
@@ -16,6 +16,9 @@
   overflow: hidden;
   contain: paint;
 }
+
+/* Join the hero directly to the next section without an empty divider strip. */
+.page-migration .mig-hero + .mig-section { border-top:0 !important; }
 
 .page-migration .mig-hero-copy {
   z-index: 2;
@@ -89,7 +92,7 @@
     width: 100%;
     height: auto;
     min-height: 0;
-    margin: 0 0 34px !important;
+    margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     display: block;
@@ -119,7 +122,7 @@
 
 @media (max-width: 700px) {
   .page-migration .mig-hero {
-    margin-bottom: 28px !important;
+    margin-bottom: 0 !important;
   }
 
   .page-migration .mig-hero-copy {
