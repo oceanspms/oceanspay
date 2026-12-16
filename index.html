@@ -77,6 +77,33 @@
 <script src="assets/oceanspay-assistant.js?v=20261215-beige" defer></script>
 <link rel="stylesheet" href="assets/section-spacing.css?v=20261211"/>
 <link rel="canonical" href="https://www.oceanspay.co.uk/"/>
+<style>
+/* Approved homepage ISO certification: independent of footer certification. */
+.rev-home .unified-hero-home .home-hero-certification {
+  position:absolute; z-index:6; left:clamp(60px,4.875vw,78px); bottom:20px;
+  display:flex; align-items:center; gap:10px;
+  color:#14483e; font-size:14px; line-height:1.35; text-align:left;
+}
+.home-hero-certification-icon {display:flex; flex:0 0 auto; align-items:center;}
+.home-hero-certification strong,.home-hero-certification div>span {display:block;}
+.home-hero-certification strong {font-weight:750;}
+.home-hero-certification div>span {font-weight:400;}
+@media(max-width:1280px){
+  .rev-home .unified-hero-home .home-hero-certification {
+    position:relative; inset:auto; margin:0; padding:8px 22px 14px;
+    width:100%; box-sizing:border-box; flex:0 0 auto;
+    background:var(--white,#fff);
+  }
+}
+@media(max-width:700px){
+  .rev-home .unified-hero-home .home-hero-certification {
+    padding:2px 20px 14px; font-size:clamp(11px,3vw,14px);
+  }
+}
+@media(min-width:1921px){
+  .rev-home .unified-hero-home .home-hero-certification {bottom:max(20px,calc((100% - 818px)/2 + 20px));}
+}
+</style>
 </head>
 <body id="page-top">
 <script>(function(){document.documentElement.dataset.theme='editorial';try{localStorage.setItem('oceans-pay-theme','editorial')}catch(e){}})();</script>
@@ -151,6 +178,10 @@
 </div>
 </div>
 </figure>
+<div class="home-hero-certification">
+  <span class="home-hero-certification-icon" aria-hidden="true"><svg viewBox="0 0 24 28" width="24" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 6v8c0 5-4.3 9-10 12C6.3 23 2 19 2 14V6z"/><path d="m8 14 3 3 5-6"/></svg></span>
+  <div><strong>ISO/IEC 27001:2022 Certified</strong><span>Ocean Across Solutions Ltd</span></div>
+</div>
 </section>
 <div class="rev-trust shell">
 <span>Built for UK Payroll</span>
