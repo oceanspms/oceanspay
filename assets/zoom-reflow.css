@@ -55,3 +55,203 @@
   white-space:normal!important;min-width:0!important;overflow-wrap:break-word;
  }
 }
+
+/* Phone landscape: short viewports need their own composition, not a
+   scaled tablet/desktop canvas. Preserve all portrait and desktop styles. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  /* The same compact mobile header and launcher at every phone orientation. */
+  html[data-theme="editorial"] { --header-height:60px !important; }
+  html[data-theme="editorial"] .site-header.compact-header .header-inner,
+  .compact-header .header-inner {
+    min-height: 59px !important;
+    width: calc(100% - 40px) !important;
+  }
+  html[data-theme="editorial"] .compact-header .header-inner > .logo img {
+    width: 158px !important;
+    height: auto !important;
+    max-width: 158px !important;
+  }
+  .compact-header .compact-mobile-head { padding: 8px 16px; }
+  .compact-header .compact-mobile-cta {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px; padding: 8px 12px max(8px,env(safe-area-inset-bottom));
+  }
+  .compact-header .compact-mobile-cta .button {
+    min-height: 44px; padding: 6px !important; font-size: 14px !important;
+  }
+  .opa-root.opa-root { --opa-dock-margin: 8px; }
+  .opa-root .opa-launcher {
+    min-height: 44px; padding: 5px 12px 5px 9px; gap: 7px;
+  }
+  .opa-root .opa-launcher-mark { width: 18px; height: 26px; }
+  .opa-root .opa-launcher-mark img { height: 25px; }
+  .opa-root .opa-launcher-desktop { display: none; }
+  .opa-root .opa-launcher-mobile { display: block; font-size: 16px; }
+  .opa-root .opa-panel { width: min(420px,calc(100% - var(--opa-dock-left) - var(--opa-dock-right))); }
+  .opa-root .opa-header { padding: 7px 10px; }
+  .opa-root .opa-avatar { width: 32px; height: 32px; }
+  .opa-root .opa-input-wrap { padding: 6px 10px; }
+  .opa-root .opa-input { font-size: 16px; }
+  body:has(.opa-root) .approval-preview-note {
+    max-width: calc(100% - 128px) !important;
+    gap: 6px 10px !important; padding: 4px 9px !important;
+    bottom: 8px !important; font-size: 11px !important; flex-wrap: wrap;
+  }
+  body:has(.opa-root) .approval-preview-note a { font-size: 11px !important; }
+
+  /* Compact homepage copy; retain the approved full-width photograph. */
+  html[data-theme="editorial"] .rev-home .unified-hero-home {
+    display:flex !important; flex-direction:column !important;
+    height:auto !important; min-height:0 !important;
+    margin-bottom:20px !important; aspect-ratio:auto !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .unified-hero-copy {
+    width:100% !important; height:auto !important; min-height:0 !important;
+    padding:24px clamp(20px,4vw,40px) 26px !important;
+    align-items:flex-start !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-copy-inner {
+    max-width:800px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-copy-inner h1 {
+    font-size:clamp(32px,5vw,44px) !important;
+    line-height:1.12 !important; margin:13px 0 14px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-copy-inner > p {
+    font-size:15px !important; line-height:1.55 !important; max-width:720px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-actions {
+    display:flex !important; flex-direction:row !important; align-items:center !important;
+    flex-wrap:wrap !important; gap:10px 24px !important; margin-top:14px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-actions .button-primary {
+    width:auto !important; min-height:44px !important; padding:10px 18px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-copy-inner > small {
+    margin-top:12px !important;
+  }
+
+  /* Landscape artwork: cards in a real grid, not percentage coordinates.
+     The two floating symbols stay above the cards and clear of one another. */
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art {
+    position:relative !important; inset:auto !important;
+    width:100% !important; min-height:0 !important; height:350px !important;
+    flex:0 0 auto !important; overflow:hidden !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art > img {
+    height:100% !important; width:100% !important;
+    object-fit:cover !important; object-position:65% 44% !important;
+    mask-image:none !important; -webkit-mask-image:none !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art::after {
+    background:linear-gradient(180deg,rgba(255,255,255,.65) 0%,transparent 27%,transparent 63%,var(--white,#fff) 100%) !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art-labels {
+    position:absolute !important; inset:0 !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-visual-system {
+    display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    align-items:start !important; align-content:end !important;
+    gap:12px !important; padding:18px 20px !important;
+    box-sizing:border-box !important;
+    position:absolute !important; inset:0 !important;
+    width:100% !important; height:100% !important; transform:none !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home :is(.home-data-card,.home-feature-stack) {
+    position:static !important; inset:auto !important; transform:none !important;
+    width:100% !important; min-width:0 !important; box-sizing:border-box !important;
+    margin:0 !important; opacity:1 !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-data-card {
+    padding:10px !important; border-radius:8px !important; background:rgba(255,255,255,.97) !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-data-card strong {
+    font-size:11px !important; line-height:1.25 !important; padding-bottom:8px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-data-card span {
+    min-height:27px !important; font-size:11px !important; line-height:1.25 !important;
+    gap:5px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-data-card i {
+    width:15px !important; height:15px !important; flex:none !important; font-size:10px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-feature-stack {
+    display:grid !important; gap:7px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-feature-stack span {
+    min-height:32px !important; font-size:9.5px !important; line-height:1.2 !important;
+    padding:5px 6px 5px 30px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-feature-stack span::before {
+    left:8px !important; width:16px !important; height:16px !important; font-size:9px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-pound-node {
+    position:absolute !important; inset:76px auto auto 19% !important;
+    width:52px !important; height:52px !important; font-size:29px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-compliance-seal {
+    position:absolute !important; inset:54px 9% auto auto !important;
+    width:86px !important; height:86px !important; padding:10px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-compliance-seal i {
+    width:24px !important; height:24px !important; font-size:12px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-compliance-seal b {
+    font-size:11px !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-hero-certification {
+    position:relative !important; inset:auto !important;
+    padding:5px 20px 14px !important; font-size:14px !important;
+  }
+  /* Compact text and actions across the other approved marketing heroes.
+     Artwork remains in its original aspect ratio; never scale the canvas. */
+  html[data-theme="editorial"] main :is(.platform-hero-copy,.ai2-hero-copy,.aud-hero-copy,.mig-hero-copy,.cs-hero-copy,.connections-hero-copy,.dm-hero-copy,.bd-hero-copy) {
+    padding:24px clamp(20px,3.2vw,34px) !important; min-width:0 !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-hero,.ai2-hero,.aud-hero,.mig-hero,.cs-hero,.connections-hero,.dm-hero,.bd-hero) h1 {
+    font-size:clamp(31px,4.6vw,41px) !important;
+    line-height:1.12 !important; margin:14px 0 !important; white-space:normal !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-hero,.ai2-hero,.aud-hero,.mig-hero,.cs-hero,.connections-hero,.dm-hero,.bd-hero) h1 :is(span,em) {
+    white-space:normal !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-hero-copy,.ai2-hero-copy,.aud-hero-copy,.mig-hero-copy,.cs-hero-copy,.connections-hero-copy,.dm-hero-copy,.bd-hero-copy) p {
+    font-size:15px !important; line-height:1.55 !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-hero,.ai2-hero,.aud-hero,.mig-hero,.cs-hero,.connections-hero,.dm-hero,.bd-hero) :is(.hero-actions,.ai2-actions,.aud-hero-actions,.mig-actions,.cs-actions,.connections-actions,.dm-actions,.bd-actions) {
+    display:flex !important; flex-direction:row !important; flex-wrap:wrap !important;
+    align-items:center !important; gap:10px 18px !important; margin-top:16px !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-hero,.ai2-hero,.aud-hero,.mig-hero,.cs-hero,.connections-hero,.dm-hero,.bd-hero) :is(.hero-actions,.ai2-actions,.aud-hero-actions,.mig-actions,.cs-actions,.connections-actions,.dm-actions,.bd-actions) .button {
+    min-height:44px !important; width:auto !important; padding:10px 16px !important;
+  }
+}
+
+/* Only sufficiently wide, short screens get a two-column marketing hero. */
+@media (orientation: landscape) and (max-height:600px) and (min-width:701px) and (max-width:1100px) {
+  html[data-theme="editorial"] main:is(.rev-platform,.page-ai2,.page-audiences,.page-migration,.page-compliance-security,.page-connections,.page-demos2,.page-book-demo) :is(.platform-hero,.ai2-hero,.aud-hero,.mig-hero,.cs-hero,.connections-hero,.dm-hero,.bd-hero-grid) {
+    display:grid !important; grid-template-columns:minmax(0,48%) minmax(0,52%) !important;
+    align-items:center !important; height:auto !important; min-height:0 !important;
+    overflow:visible !important; padding:0 !important; gap:0 !important;
+  }
+  html[data-theme="editorial"] .page-connections .connections-hero h1 {font-size:clamp(30px,4vw,37px) !important;}
+  html[data-theme="editorial"] .page-connections .connections-hero-copy > small {margin-top:14px !important;}
+  html[data-theme="editorial"] main :is(.platform-control-visual,.ai2-art,.aud-hero-art,.mig-hero-art,.cs-hero-art,.connections-network,.dm-hero-art,.bd-hero-art) {
+    width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important;
+    aspect-ratio:4/3 !important; align-self:center !important; overflow:hidden !important;
+  }
+  html[data-theme="editorial"] main :is(.platform-control-visual,.ai2-art,.aud-hero-art,.mig-hero-art,.cs-hero-art,.connections-network,.dm-hero-art,.bd-hero-art) img {
+    object-fit:contain !important; object-position:center !important; padding:8px !important;
+  }
+}
+
+/* Older/smaller phones in landscape have room for only two columns of cards. */
+@media (orientation: landscape) and (max-height:600px) and (max-width:779px) {
+  html[data-theme="editorial"] .rev-home .unified-hero-home .hero-art { height:510px !important; }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-visual-system {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px 14px !important;
+    max-width:640px !important; margin-inline:auto !important;
+  }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-pound-node { top:60px !important; }
+  html[data-theme="editorial"] .rev-home .unified-hero-home .home-compliance-seal { top:36px !important; }
+}
